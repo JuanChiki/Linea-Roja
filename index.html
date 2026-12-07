@@ -1,0 +1,521 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Archivo 1252026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Special+Elite&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: a closed pink cloth notebook opens onto single dotted leaves, read one at a time or all in a row; a red thread along the bottom bar tracks progress. */
+:root{
+  --desk:#343a40; --glow:rgba(255,214,150,.20); --desk-ink:#d8d2c8; --desk-accent:#e9a6ab; --paper:#fcfbf7; --card:#fffdf9; --dot:#dcd6cb; --line:#d6cfc6;
+  --ink:#26252e; --ink-soft:#615e69; --thread:#b3262f; --stamp:#8c2a33;
+  --endpaper:#e6e1f2;
+  --manila:#dcc99f; --manila-deep:#c4ad7c; --env-ink:#3a2f1c; --bubble:#efdde0; --shadow:rgba(40,30,35,.22);
+  --serif:'Literata',Georgia,'Times New Roman',serif;
+  --type:'Special Elite','Courier New',monospace;
+  --sans:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --desk:#101214; --glow:rgba(255,200,120,.10); --desk-ink:#cfc9c0; --desk-accent:#e9a6ab; --paper:#221f26; --card:#2a262e; --dot:#34303a; --line:#3d3841;
+    --ink:#ece6de; --ink-soft:#aaa4b0; --thread:#e5636d; --stamp:#e8a1a7;
+    --endpaper:#3a3550;
+    --manila:#7a6944; --manila-deep:#625434; --env-ink:#f7eed9; --bubble:#4a2f37; --shadow:rgba(0,0,0,.5);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --desk:#101214; --glow:rgba(255,200,120,.10); --desk-ink:#cfc9c0; --desk-accent:#e9a6ab; --paper:#221f26; --card:#2a262e; --dot:#34303a; --line:#3d3841;
+  --ink:#ece6de; --ink-soft:#aaa4b0; --thread:#e5636d; --stamp:#e8a1a7;
+  --endpaper:#3a3550;
+  --manila:#7a6944; --manila-deep:#625434; --env-ink:#f7eed9; --bubble:#4a2f37; --shadow:rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0; background:radial-gradient(ellipse 80% 60% at 50% -5%,var(--glow),transparent 70%) fixed,var(--desk); color:var(--ink); font-family:var(--serif);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:1.5rem;
+}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--thread);outline-offset:3px}
+
+/* ---------- Cover ---------- */
+.stage{min-height:calc(100svh - 3rem);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;overflow-x:clip;transition:opacity .45s ease}
+.stage.leaving{opacity:0}
+.book-wrap{perspective:1800px;padding:1rem}
+.book{
+  --bw:min(72vw,360px);
+  position:relative;width:var(--bw);aspect-ratio:640/903;
+  transform-style:preserve-3d;transform-origin:left center;
+  transition:transform 1.2s cubic-bezier(.5,.05,.2,1);
+}
+.book.open{transform:translateX(var(--shift,0px)) scale(var(--scale,1))}
+.block{
+  position:absolute;inset:3px -5px -4px 3px;border-radius:2px 5px 5px 2px;transform:translateZ(-3px);
+  background:var(--paper);border:1px solid var(--line);box-shadow:0 20px 44px var(--shadow);
+}
+.inner-page{
+  position:absolute;inset:0;border-radius:0 4px 4px 0;display:grid;place-items:center;
+  background-color:var(--paper);
+  background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:24px 24px;background-position:12px 12px;
+  box-shadow:inset 10px 0 14px -10px var(--shadow);
+}
+.inner-page span{font-family:var(--type);font-size:clamp(1.5rem,6vw,2.1rem);color:var(--ink)}
+.cover{
+  position:absolute;inset:0;cursor:pointer;transform-style:preserve-3d;transform-origin:left center;
+  transform:translateZ(1px);transition:transform 1.2s cubic-bezier(.5,.05,.2,1);outline-offset:6px;
+}
+.book:not(.open) .cover:hover{transform:translateZ(1px) rotateY(-7deg)}
+.book.open .cover{transform:translateZ(1px) rotateY(-168deg);cursor:default}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:3px 6px 6px 3px;overflow:hidden}
+.face.front{box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.face.front img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.face.back{transform:rotateY(180deg);background:var(--endpaper);box-shadow:inset -10px 0 16px -10px rgba(0,0,0,.28)}
+.cover-hint{font-family:var(--type);font-size:.9rem;color:var(--desk-ink);margin:0;text-align:center;transition:opacity .4s}
+.stage.opening .cover-hint,.stage.opening .linkish{opacity:0}
+.linkish{background:none;border:0;padding:.25rem .5rem;font-family:var(--type);font-size:.85rem;color:var(--desk-accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer;transition:opacity .4s}
+
+/* ---------- Reader ---------- */
+.reader{max-width:44rem;margin:0 auto;padding-bottom:5.5rem}
+.reader.all .leaf{margin-bottom:1.5rem}
+.leaf{
+  position:relative;min-height:68svh;
+  padding:clamp(2.75rem,6vw,4.5rem) clamp(1.25rem,6vw,4.25rem) clamp(2.5rem,6vw,4rem);
+  background-color:var(--paper);
+  background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);
+  background-size:24px 24px;background-position:12px 12px;
+  border-radius:3px;box-shadow:0 1px 0 var(--line),0 10px 30px var(--shadow);
+  font-size:clamp(1.0625rem,.98rem + .4vw,1.1875rem);line-height:1.8;
+}
+.leaf::after{
+  content:attr(data-n);position:absolute;bottom:.9rem;right:1.25rem;
+  font-family:var(--type);font-size:.8rem;color:var(--ink-soft);
+}
+.leaf::before{
+  content:"Archivo 1252026 · Confidencial";position:absolute;top:.9rem;left:1.25rem;
+  font-family:var(--type);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);
+}
+.leaf.bare::before{display:none}
+.leaf.enter{animation:turn .35s ease both}
+@keyframes turn{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.kicker{display:inline-block;font-family:var(--type);font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;color:var(--stamp);border:1.5px solid var(--stamp);padding:.2rem .6rem;transform:rotate(-1deg);margin:0 0 1.25rem}
+h1,h2{font-weight:600;line-height:1.2;text-wrap:balance;margin:0 0 1.5rem}
+h1{font-family:var(--type);font-weight:400;font-size:clamp(2.25rem,9vw,3.6rem)}
+h2{font-size:clamp(1.55rem,4.5vw,2.1rem)}
+p{margin:0 0 1.15em;max-width:65ch}
+.scene p{text-indent:1.5em}
+.scene p:first-of-type{text-indent:0}
+
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.center p{margin-inline:auto}
+.warning p{font-size:1.1em}
+.stamp{
+  display:inline-block;font-family:var(--type);text-transform:uppercase;letter-spacing:.12em;font-size:.95rem;
+  color:var(--stamp);border:2px solid var(--stamp);padding:.3rem .9rem;transform:rotate(-2deg);margin-top:1.25rem;
+}
+.silence{min-height:80svh;display:grid;place-items:center;text-align:center}
+.silence p{margin:0 auto;font-style:italic;font-size:1.15em;animation:surface 2.8s ease .3s both}
+@keyframes surface{from{opacity:.15}to{opacity:1}}
+.note{border-left:3px solid var(--thread);padding:.75rem 1.25rem;margin:1.75rem 0;font-style:italic;font-size:1.1em}
+
+/* ---------- Evidence envelope ---------- */
+.evidence-page{display:flex;flex-direction:column;align-items:center}
+.env{
+  position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.9rem;
+  width:min(100%,22rem);aspect-ratio:3/2;padding:0 1rem 1.25rem;border:0;border-radius:3px;cursor:pointer;
+  background:linear-gradient(var(--manila),var(--manila-deep));color:var(--env-ink);
+  box-shadow:0 8px 20px var(--shadow);margin-bottom:1.5rem;
+}
+.env::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:58%;background:var(--manila-deep);
+  clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .6s ease;
+  filter:brightness(.94);
+}
+.env.open::before{transform:scaleY(.08)}
+.env-label{position:relative;font-family:var(--type);font-size:.95rem;letter-spacing:.1em;text-transform:uppercase;text-align:center;line-height:1.5}
+.env-action{
+  position:relative;font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  border:1px solid var(--ink);color:var(--ink);background:var(--paper);padding:.3rem .8rem;border-radius:999px;
+}
+.evidence{
+  width:100%;background:var(--card);border:1px solid var(--line);padding:1.5rem 1.25rem;
+  transform:rotate(-.5deg);box-shadow:0 6px 16px var(--shadow);margin-bottom:2rem;animation:turn .5s ease both;
+}
+.evidence .label{font-family:var(--type);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--stamp);margin:0 0 1rem}
+.bubble{
+  display:block;width:fit-content;max-width:100%;margin:0 0 1rem auto;background:var(--bubble);
+  font-family:var(--sans);font-size:.95rem;line-height:1.5;padding:.7rem 1rem;border-radius:18px 18px 4px 18px;white-space:pre-line;
+}
+.evidence .pending{font-style:italic;font-size:.95em;margin-bottom:1rem}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5rem,1fr));gap:.75rem}
+.polaroid{margin:0;background:var(--paper);border:1px solid var(--line);padding:.5rem .5rem .35rem;box-shadow:0 2px 8px var(--shadow)}
+.polaroid .plate{aspect-ratio:1;border:1px dashed var(--ink-soft);display:grid;place-items:center;text-align:center;font-family:var(--type);font-size:.75rem;color:var(--ink-soft);padding:.5rem}
+.polaroid img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.polaroid figcaption{font-family:var(--type);font-size:.7rem;color:var(--ink-soft);margin-top:.35rem;text-align:center;line-height:1.3}
+.after{align-self:flex-start}
+
+/* ---------- Bottom bar ---------- */
+.bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--paper);border-top:1px solid var(--line);
+  padding-top:.7rem;padding-bottom:calc(.7rem + env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.thread{position:absolute;top:-2px;left:0;right:0;height:3px;background:var(--line)}
+.thread i{display:block;position:relative;height:100%;width:0;background:var(--thread);transition:width .4s ease}
+.thread i::after{content:"";position:absolute;right:-4px;top:-3px;width:9px;height:9px;border-radius:50%;background:var(--thread)}
+.bar-inner{max-width:44rem;margin:0 auto;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.bar button{
+  background:transparent;border:1px solid var(--line);border-radius:4px;padding:.4rem .7rem;cursor:pointer;
+  font-family:var(--type);font-size:.8rem;
+}
+.bar button:disabled{opacity:.35;cursor:default}
+.count{font-family:var(--type);font-size:.85rem;color:var(--ink-soft);min-width:5.5rem;text-align:center}
+.spacer{flex:1}
+
+/* ---------- Case-file details ---------- */
+.rubber{
+  position:absolute;top:2.4rem;right:1.25rem;transform:rotate(7deg);
+  font-family:var(--type);font-size:clamp(.95rem,3.6vw,1.3rem);letter-spacing:.22em;text-transform:uppercase;
+  color:var(--thread);border:3px double var(--thread);padding:.25rem .8rem;opacity:.8;
+}
+.pen{text-decoration:underline;text-decoration-color:var(--thread);text-decoration-thickness:2px;text-underline-offset:.22em;text-decoration-skip-ink:none}
+.evidence{position:relative}
+.evidence::before{
+  content:"";position:absolute;top:-.8rem;left:50%;width:6rem;height:1.6rem;
+  background:rgba(235,225,180,.55);border:1px solid rgba(0,0,0,.06);transform:translateX(-50%) rotate(-3deg);
+}
+.polaroid{position:relative}
+.polaroid::before{
+  content:"";position:absolute;top:-.45rem;left:50%;width:2.4rem;height:.9rem;
+  background:rgba(235,225,180,.55);border:1px solid rgba(0,0,0,.06);transform:translateX(-50%) rotate(2deg);
+}
+.tag-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+
+<section class="stage" id="stage">
+  <div class="book-wrap">
+    <div class="book" id="book">
+      <div class="block"></div>
+      <div class="inner-page"><span>Encontrado.</span></div>
+      <div class="cover" id="cover" role="button" tabindex="0" aria-label="Abrir el cuaderno">
+        <div class="face front"><img src="cover.jpg" alt="Cuaderno de tapa lila con relieve de flores y banda elástica" draggable="false">
+          <svg class="tag-svg" viewBox="0 0 640 903" preserveAspectRatio="none" aria-hidden="true">
+            <g transform="translate(405 150) rotate(6)">
+              <polygon points="-58,26 -32,0 32,0 58,26 58,182 -58,182" fill="#dcc99f" stroke="#a8935f" stroke-width="1.5"/>
+              <circle cx="0" cy="22" r="7" fill="#5b4d33"/>
+              <text x="0" y="72" text-anchor="middle" font-family="'Special Elite','Courier New',monospace" font-size="15" letter-spacing="2" fill="#3a2f1c">EVIDENCIA</text>
+              <line x1="-40" y1="86" x2="40" y2="86" stroke="#3a2f1c" stroke-width="1"/>
+              <text x="0" y="122" text-anchor="middle" font-family="'Special Elite','Courier New',monospace" font-size="14" fill="#3a2f1c">N.º</text>
+              <text x="0" y="154" text-anchor="middle" font-family="'Special Elite','Courier New',monospace" font-size="20" fill="#3a2f1c">1252026</text>
+            </g>
+            <path d="M403 172 C 440 120, 500 96, 541 118" fill="none" stroke="#b3262f" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="541" cy="118" r="5" fill="#b3262f"/>
+          </svg></div>
+        <div class="face back"></div>
+      </div>
+    </div>
+  </div>
+  <p class="cover-hint" id="coverHint">Toca el cuaderno para abrirlo.</p>
+  <button class="linkish" id="restart" type="button" hidden>Empezar desde el principio</button>
+</section>
+
+<main class="reader" id="reader" hidden>
+
+  <article class="leaf center bare" aria-label="Encontrado">
+    <h1>Encontrado.</h1>
+  </article>
+
+  <article class="leaf center warning" aria-label="Advertencia">
+    <div>
+      <p>Este cuaderno no fue escrito para ser leído por nadie más.</p>
+      <p>Si ha llegado a otras manos, ha ocurrido un error.</p>
+      <p>Dejo constancia de ello porque, como podrá comprobar quien insista en continuar, los errores tienen una extraña costumbre de alterar el curso de los acontecimientos.</p>
+    </div>
+  </article>
+
+  <article class="leaf center" aria-label="Identificación del archivo">
+    <small class="kicker">Documento personal</small>
+    <h1>Archivo 1252026</h1>
+    <span class="stamp">Estado del caso: abierto.</span>
+    <span class="rubber" aria-hidden="true">Confidencial</span>
+  </article>
+
+  <article class="leaf" aria-label="Prólogo">
+    <small class="kicker">Prólogo</small>
+    <h2>La insuficiencia de la memoria</h2>
+    <p>Siempre he pensado que los acontecimientos importantes deberían dejar alguna señal que permitiera distinguirlos del resto. Una advertencia, quizá. Algo que nos obligara a prestar atención antes de que fuera demasiado tarde.</p>
+    <p>La experiencia me ha demostrado lo contrario.</p>
+    <p>He decidido reconstruir una serie de sucesos cuya relación no fui capaz de advertir mientras ocurrían. Dispongo de algunos mensajes, cuatro fotografías de una noche de abril y una memoria que, por desgracia, no conserva todo aquello que ahora considero importante.</p>
+    <p>No pretendo demostrar ninguna teoría en particular. Me interesa descubrir en qué punto comenzaron a relacionarse hechos que, examinados por separado, parecen perfectamente ordinarios.</p>
+    <p>Es posible que no encuentre una respuesta satisfactoria. No sería la primera vez que una investigación tropieza con la incompetencia de su propio investigador.</p>
+    <p>Empezaré por lo que recuerdo.</p>
+    <p>Un laboratorio. Una clase a la que no asistí. Y unas cartas.</p>
+  </article>
+
+  <article class="leaf scene" aria-label="Capítulo I">
+    <small class="kicker">Capítulo I</small>
+    <h2>El extraño asunto del Bloque 10</h2>
+    <p>Mi presencia en aquel laboratorio del Bloque 10 no obedecía a ningún propósito extraordinario. Debía asistir a una clase de cálculo y, por razones que difícilmente podrían calificarse de intelectuales, preferí quedarme con mis amigos.</p>
+    <p>Una de mis amigas saludó a dos personas que acabaron entrando al laboratorio. Me incorporé a la conversación sin demasiadas expectativas. Mientras ella hablaba con una de las recién llegadas, yo terminé entreteniéndome con la otra.</p>
+    <p>No recuerdo con exactitud nuestras primeras palabras. Recuerdo, en cambio, las cartas con las que estuvimos jugando y la facilidad con la que aquella muchacha seguía mis bromas. Apenas nos conocíamos, pero resultaba agradable estar allí. La conversación no necesitó grandes esfuerzos por parte de ninguno de los dos.</p>
+    <p>Cuando terminó aquel encuentro, cada uno siguió con sus asuntos. No intercambiamos ninguna promesa de volver a hablar. Tampoco encontré motivo alguno para pensar que aquella tarde mereciera un lugar especial en mi memoria.</p>
+    <p>De haber llevado entonces un registro de mis actividades, habría anotado únicamente que <span class="pen">falté a cálculo</span>.</p>
+    <p>Una omisión bastante considerable, como se verá más adelante.</p>
+  </article>
+
+  <article class="leaf silence bare" aria-label="Pausa">
+    <p>Durante casi un mes, no ocurrió nada que yo considerase digno de anotación.</p>
+  </article>
+
+  <article class="leaf scene" aria-label="13 de abril de 2026">
+    <small class="kicker">13 de abril de 2026</small>
+    <h2>El saludo que no existió</h2>
+    <p>Nos cruzábamos de vez en cuando por la universidad. Un saludo a distancia bastaba para reconocer que no éramos del todo desconocidos, aunque tampoco podía decirse que fuéramos amigos.</p>
+    <p>Hubo, sin embargo, un saludo del que no tuve conocimiento hasta después. Ella me había visto y yo no la vi. La ausencia de respuesta le hizo pensar que había decidido ignorarla.</p>
+    <p>Es curioso lo fácilmente que puede construirse una explicación razonable a partir de una observación incompleta. Yo mismo cometería un error semejante pocas horas después.</p>
+    <p>Aquel día, según consigo recordar, volví a encontrarla de frente. Ella tenía clase de programación; yo pretendía infiltrarme en una clase de redes con una amiga. La saludé y, esta vez, no hubo dificultades de comunicación. Se acercó y comenzamos a hablar de la universidad.</p>
+    <p>Dos personas conocidas pasaron cerca de nosotros y la conversación adquirió una soltura que hasta entonces no había tenido. Descubrimos que compartíamos historias acerca de un mismo individuo. Él había intentado conquistarla sin demasiado éxito y, por mi parte, lo conocía por su amistad con mi expareja y por ciertas intenciones que me habían resultado extrañas.</p>
+    <p>No considero necesario extenderme sobre aquel sujeto. Su única contribución relevante a estas páginas fue proporcionarnos un tema de conversación. Y, en eso, debo reconocer que cumplió admirablemente su cometido.</p>
+    <p>Después comenzó a llover.</p>
+    <p>Ella no entró a programación y yo tampoco seguí con mis planes. A medida que le enviaban el código que mostraba su profesor, intentaba explicárselo. Mi formación en ingeniería informática resultaba útil para una estudiante de ingeniería electrónica, aunque sospecho que ninguno de los dos había previsto semejante método de estudio.</p>
+    <p>Hablamos de asuntos personales, de la universidad y de otras tantas cosas que hoy lamento no poder reconstruir. Le di mi Instagram porque tenía un trabajo pendiente. Entretanto, nuestra conversación continuó.</p>
+    <p>En algún momento manifestó un interés particular por mi cabello. Dijo que era bonito, suave y agradable de acariciar. No se limitó a formular la observación: procedió a comprobarla mientras hablábamos.</p>
+    <p>Consideré que se trataba de una opinión favorable acerca de mi cabello. No elaboré ninguna teoría adicional. Mi capacidad deductiva, como puede apreciarse, tenía límites bastante definidos.</p>
+    <p>Mucho más interesante me pareció un collar que llevaba consigo. De él pendía una letra C. A partir de aquella única evidencia llegué a la conclusión de que <span class="pen">probablemente tenía novio</span>. Incluso ofrecí mi ayuda si alguna vez necesitaba hacerle una manualidad.</p>
+    <p>La explicación era considerablemente más sencilla: la C correspondía a su propio nombre. Catalina.</p>
+    <p>El hecho de que utilizara el nombre kta_lina en Instagram tampoco justificaba mi deducción. Había construido una hipótesis entera sobre una letra y había terminado ofreciendo mis servicios a un individuo cuya existencia ni siquiera había demostrado.</p>
+    <p>Dejo constancia del incidente para no atribuirme en el futuro una inteligencia que aquella tarde no poseía.</p>
+  </article>
+
+  <article class="leaf scene" aria-label="Otra Parte">
+    <h2>Otra Parte</h2>
+    <p>Le conté que pensaba visitar la casa museo Otra Parte. Era mi lugar favorito y, dadas ciertas dificultades en casa, me apetecía pasar allí un rato. A ella le parecía un sitio bonito, aunque nunca había ido.</p>
+    <p>Para entonces habían transcurrido entre cuatro y cinco horas desde nuestro encuentro. La tarde se había consumido sin que encontráramos demasiadas razones para interrumpir la conversación.</p>
+    <p>La acompañé hasta el lugar donde su hermana iba a recogerla en motocicleta. Antes de marcharse me aconsejó que regresara a casa. Le preocupaba que estuviera por ahí a esas horas.</p>
+    <p>Fui a Otra Parte de todos modos. Permanecí allí un tiempo, tomé cuatro fotografías y finalmente emprendí el regreso.</p>
+    <p>A las ocho y veintiséis de la noche le escribí.</p>
+    <p>No tenía ningún compromiso de informarle de mis movimientos. Sin embargo, me pareció natural hacerlo.</p>
+  </article>
+
+  <article class="leaf evidence-page" aria-label="Sobre de evidencia">
+    <small class="kicker">Sobre de evidencia</small>
+    <button class="env" id="env" type="button" aria-expanded="false" aria-controls="evidence">
+      <span class="env-label">Evidencia<br>13/04/2026 · 20:26</span>
+      <span class="env-action" id="envAction">Abrir sobre</span>
+    </button>
+    <div class="evidence" id="evidence" hidden>
+      <p class="label">Registro digital · 13/04/2026 · 20:26</p>
+      <span class="bubble">holiiiis
+al final te hice caso, estube un tiempo en otra parte y me fui para mi casa</span>
+      <p class="pending"><em>Cuatro fotografías pendientes de incorporar al expediente.</em></p>
+      <div class="photos">
+        <figure class="polaroid"><div class="plate">Placa sin revelar</div><figcaption>Otra Parte · 1 de 4</figcaption></figure>
+        <figure class="polaroid"><div class="plate">Placa sin revelar</div><figcaption>Otra Parte · 2 de 4</figcaption></figure>
+        <figure class="polaroid"><div class="plate">Placa sin revelar</div><figcaption>Otra Parte · 3 de 4</figcaption></figure>
+        <figure class="polaroid"><div class="plate">Placa sin revelar</div><figcaption>Otra Parte · 4 de 4</figcaption></figure>
+      </div>
+    </div>
+    <p class="after">La conversación continuó por Instagram. A diferencia de lo ocurrido tras nuestro primer encuentro, aquella vez no hubo un mes de silencio.</p>
+  </article>
+
+  <article class="leaf scene" aria-label="14 de abril de 2026">
+    <small class="kicker">14 de abril de 2026</small>
+    <h2>El asunto de las gomitas</h2>
+    <p>Al día siguiente tenía clase temprano. Catalina tenía redes a las ocho. Más tarde, mientras estaba con mis amigos en otro laboratorio, volvimos a encontrarnos.</p>
+    <p>Me dijo que quería entrar. Le advertí que estaba acompañado y acordamos que pasaría cuando saliera de clase.</p>
+    <p>La noche anterior le había dicho por Instagram que se había ganado unas gomitas. Ella no esperaba que realmente fuera a dárselas.</p>
+    <p>Cuando llegó, dejó a sus amigas esperando en la puerta y entró a saludarme. Me preguntó cómo estaba y cómo me había ido durante la mañana. Le conté y la invité a jugar, pero tenía a sus amigas esperando, de modo que no se quedó.</p>
+    <p>Había algo en aquella visita que me resultaba difícil pasar por alto. En el laboratorio se encontraba también la conocida gracias a la cual nos habíamos encontrado por primera vez. Sin embargo, Catalina había entrado a saludarme a mí.</p>
+    <p>El hecho admitía numerosas explicaciones. La amistad era, desde luego, una de ellas. No tenía razones suficientes para descartar ninguna otra, pero tampoco para darla por cierta.</p>
+    <p>Seguimos hablando por Instagram. Yo, entretanto, comencé a plantearme una cuestión que hasta entonces había evitado formular.</p>
+    <p><span class="pen">¿Qué quería realmente de aquella muchacha?</span></p>
+    <p>Podía conformarme con conocerla, compartir algunas conversaciones y conservar una amistad agradable. O podía admitir la posibilidad de que estuviera empezando a desear algo distinto.</p>
+    <p>Por primera vez, el problema no consistía en averiguar qué pensaba ella.</p>
+    <p>Consistía en averiguar qué pensaba yo.</p>
+  </article>
+
+  <article class="leaf" aria-label="Anotación al cierre del capítulo">
+    <small class="kicker">Anotación al cierre del capítulo</small>
+    <h2>Hipótesis provisional</h2>
+    <p>Los hechos examinados permiten establecer una amistad en formación. Cualquier conclusión adicional sería prematura.</p>
+    <p>La letra del collar no constituye evidencia de un tercero. El saludo perdido no fue deliberado. La visita al laboratorio admite más de una interpretación.</p>
+    <p>Queda pendiente una cuestión de naturaleza personal.</p>
+    <div class="note">No dispongo de un método fiable para investigarla.</div>
+    <p>El caso permanece abierto.</p>
+  </article>
+
+</main>
+
+<nav class="bar" id="bar" aria-label="Navegación del cuaderno" hidden>
+  <div class="thread" aria-hidden="true"><i id="threadFill"></i></div>
+  <div class="bar-inner">
+    <button id="prev" type="button" aria-label="Página anterior">←</button>
+    <span class="count" id="count" aria-live="polite">1 / 11</span>
+    <button id="next" type="button" aria-label="Página siguiente">→</button>
+    <span class="spacer"></span>
+    <button id="mode" type="button" aria-pressed="false">Leer seguido</button>
+    <button id="theme" type="button">Noche</button>
+  </div>
+</nav>
+
+<script>
+(function(){
+  var KEY='archivo1252026-web-v1';
+  var PHOTOS=['','','','']; /* data: URLs de las cuatro fotos de Otra Parte, en orden */
+  var root=document.documentElement;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(id){return document.getElementById(id)};
+  var leaves=Array.prototype.slice.call(document.querySelectorAll('.leaf'));
+  var total=leaves.length;
+  var bookEl=$('book'),stage=$('stage'),cover=$('cover'),hint=$('coverHint'),restart=$('restart'),reader=$('reader'),bar=$('bar');
+  var fill=$('threadFill'),count=$('count'),prev=$('prev'),next=$('next'),mode=$('mode'),themeBtn=$('theme');
+  var state={page:0,continuous:false,theme:''};
+  var opened=false;
+
+  try{
+    var s=JSON.parse(localStorage.getItem(KEY)||'{}');
+    if(s&&typeof s==='object'){
+      state.page=Math.min(Math.max(parseInt(s.page,10)||0,0),total-1);
+      state.continuous=!!s.continuous;
+      state.theme=(s.theme==='dark'||s.theme==='light')?s.theme:'';
+    }
+  }catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+
+  leaves.forEach(function(l,i){l.setAttribute('data-n',String(i+1))});
+
+  /* photos */
+  Array.prototype.forEach.call(document.querySelectorAll('.polaroid'),function(fig,i){
+    if(PHOTOS[i]){
+      var img=document.createElement('img');
+      img.src=PHOTOS[i];img.alt='Fotografía '+(i+1)+' de Otra Parte';
+      fig.replaceChild(img,fig.querySelector('.plate'));
+    }
+  });
+
+  /* theme */
+  if(state.theme)root.setAttribute('data-theme',state.theme);
+  function isDark(){
+    var t=root.getAttribute('data-theme');
+    return t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function themeLabel(){themeBtn.textContent=isDark()?'Día':'Noche'}
+  themeBtn.addEventListener('click',function(){
+    state.theme=isDark()?'light':'dark';
+    root.setAttribute('data-theme',state.theme);
+    themeLabel();save();
+  });
+  themeLabel();
+
+  /* rendering */
+  function progress(){
+    var p;
+    if(state.continuous){
+      var m=root.scrollHeight-window.innerHeight;
+      p=m>0?Math.min(Math.max(window.scrollY/m,0),1):0;
+    }else{p=(state.page+1)/total}
+    fill.style.width=Math.round(p*100)+'%';
+  }
+  function render(scrollTop,animate){
+    reader.classList.toggle('all',state.continuous);
+    leaves.forEach(function(l,i){l.hidden=!state.continuous&&i!==state.page});
+    prev.disabled=state.continuous||state.page===0;
+    next.disabled=state.continuous||state.page===total-1;
+    count.textContent=state.continuous?'Lectura continua':(state.page+1)+' / '+total;
+    mode.textContent=state.continuous?'Por páginas':'Leer seguido';
+    mode.setAttribute('aria-pressed',String(state.continuous));
+    progress();
+    if(animate&&!reduce&&!state.continuous){
+      var l=leaves[state.page];
+      l.classList.remove('enter');void l.offsetWidth;l.classList.add('enter');
+    }
+    if(scrollTop)window.scrollTo(0,0);
+    save();
+  }
+  function go(d){
+    var n=Math.min(Math.max(state.page+d,0),total-1);
+    if(n===state.page)return;
+    state.page=n;render(true,true);
+  }
+  prev.addEventListener('click',function(){go(-1)});
+  next.addEventListener('click',function(){go(1)});
+  mode.addEventListener('click',function(){
+    state.continuous=!state.continuous;
+    render(false,false);
+    if(state.continuous){leaves[state.page].scrollIntoView()}else{window.scrollTo(0,0)}
+  });
+
+  /* keep the current page in step while scrolling in continuous mode */
+  var ticking=false;
+  window.addEventListener('scroll',function(){
+    if(!opened||!state.continuous||ticking)return;
+    ticking=true;
+    requestAnimationFrame(function(){
+      ticking=false;
+      var cur=0;
+      for(var i=0;i<leaves.length;i++){if(leaves[i].getBoundingClientRect().top<=120)cur=i}
+      state.page=cur;progress();
+    });
+  },{passive:true});
+
+  /* keyboard and swipe */
+  document.addEventListener('keydown',function(e){
+    if(!opened||state.continuous)return;
+    if(e.key==='ArrowRight')go(1);
+    else if(e.key==='ArrowLeft')go(-1);
+  });
+  var sx=0,sy=0;
+  reader.addEventListener('touchstart',function(e){var t=e.changedTouches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+  reader.addEventListener('touchend',function(e){
+    if(state.continuous)return;
+    var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+    if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*2)go(dx<0?1:-1);
+  },{passive:true});
+
+  /* envelope */
+  var env=$('env'),ev=$('evidence'),envAction=$('envAction');
+  env.addEventListener('click',function(){
+    var open=env.getAttribute('aria-expanded')!=='true';
+    env.setAttribute('aria-expanded',String(open));
+    env.classList.toggle('open',open);
+    ev.hidden=!open;
+    envAction.textContent=open?'Cerrar sobre':'Abrir sobre';
+  });
+
+  /* cover */
+  if(state.page>0){
+    hint.textContent='Toca el cuaderno para seguir en la página '+(state.page+1)+'.';
+    restart.hidden=false;
+  }
+  function openBook(){
+    if(opened)return;
+    opened=true;
+    var w=bookEl.offsetWidth;
+    var s=Math.min(1,(window.innerWidth-32)/(2*w));
+    bookEl.style.setProperty('--shift',(w/2)+'px');
+    bookEl.style.setProperty('--scale',String(s));
+    stage.classList.add('opening');
+    bookEl.classList.add('open');
+    setTimeout(function(){
+      stage.classList.add('leaving');
+      setTimeout(function(){
+        stage.hidden=true;reader.hidden=false;bar.hidden=false;
+        render(true,true);
+      },reduce?0:450);
+    },reduce?0:1700);
+  }
+  cover.addEventListener('click',openBook);
+  cover.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openBook()}});
+  restart.addEventListener('click',function(){state.page=0;openBook()});
+})();
+</script>
+
+</body></html>
